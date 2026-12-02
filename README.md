@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="cover.svg" alt="Gokul Connect cover: Kolhapur dairy plant, cows, milk tanker and the milk process from farm to shop" width="100%">
+</p>
+
 # Gokul Connect: Smart Dairy Management System
 
 A front-end demo website inspired by **Gokul Milk** (Kolhapur Zilla Sahakari Dudh Utpadak Sangh Ltd.), Kolhapur, Maharashtra.
@@ -44,6 +48,7 @@ Built with plain **HTML, CSS and JavaScript**. There is no framework, no build s
 Devops_Project/
 ├── index.html    # Page structure: header, 6 sections, footer
 ├── style.css     # Design system, layout, animations, responsive rules
+├── cover.svg     # Landscape cover image shown at the top of this README
 ├── script.js     # All logic: data, routing, calculations, charts, images
 └── README.md     # This file
 ```
