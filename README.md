@@ -90,69 +90,116 @@ New farmers can register themselves. They get the next ID (for example `F109`).
 
 ## Diagrams
 
-### 1. System overview
+> **How this system works:** there is **no backend server, no real-time database and no internet API of our own**. The whole website runs **inside the user's web browser**. All data is saved in the browser's **localStorage**, so it stays on that one device.
+
+### 1. Architecture (browser-only)
+
+```mermaid
+flowchart TB
+    subgraph PC["User's device"]
+        subgraph BR["Web browser"]
+            HTML["index.html<br/>page structure"]
+            CSS["style.css<br/>design and animation"]
+            JS["script.js<br/>all logic and calculations"]
+            LS[("localStorage<br/>keys: gokul, gphotos")]
+        end
+    end
+    HTML --> JS
+    CSS --> HTML
+    JS <-->|"read and write<br/>(same browser only)"| LS
+    GK["gokulmilk.coop<br/>packing photos"] -.->|"images only (read)"| BR
+    WK["Wikipedia<br/>fallback photos"] -.->|"images only (read)"| BR
+    NO["No backend server<br/>No real-time database<br/>No online payment"]:::none
+    classDef none fill:#fadcd9,stroke:#c8453b,color:#10223f
+```
+
+### 2. Who uses which page (all inside one browser)
 
 ```mermaid
 flowchart LR
-    F[Farmer] -->|brings milk| C[Collection Centre]
-    C -->|enters litres, FAT, SNF| S[(Browser localStorage)]
-    S -->|bill calculated| FP[Farmer Portal]
-    S --> AD[Admin Dashboard]
-    CU[Customer] -->|orders products| P[Products and Cart]
-    P --> S
-    F -->|requests doctor| V[Veterinary]
-    V --> S
-    AD -->|marks payments paid| S
+    subgraph B["Browser running Gokul Connect"]
+        P["Products and Cart"]
+        FP["Farmer Portal"]
+        CC["Collection Centre"]
+        VT["Veterinary"]
+        AD["Admin Dashboard"]
+        ST[("localStorage")]
+    end
+    CU["Customer"] --> P
+    FA["Farmer"] --> FP
+    FA --> VT
+    CE["Collection centre staff"] --> CC
+    AM["Administrator"] --> AD
+    P <--> ST
+    FP <--> ST
+    CC <--> ST
+    VT <--> ST
+    AD <--> ST
 ```
 
-### 2. Page navigation (hash router)
+### 3. Page navigation (hash router)
 
 ```mermaid
 flowchart TD
-    URL["URL hash (#home, #products, ...)"] --> R{route}
-    R -->|#home| H[Home section]
-    R -->|#products| PR[Products section]
-    R -->|#farmer| FA[Farmer section]
-    R -->|#society| SO[Collection section]
-    R -->|#vet| VE[Veterinary section]
-    R -->|#admin| AM[Admin section]
-    R --> IM[imgs: load pictures]
+    URL["URL hash: #home, #products, #farmer, #society, #vet, #admin"] --> R{"route() in script.js"}
+    R -->|"#home"| H["Home section"]
+    R -->|"#products"| PR["Products section"]
+    R -->|"#farmer"| FA["Farmer section"]
+    R -->|"#society"| SO["Collection section"]
+    R -->|"#vet"| VE["Veterinary section"]
+    R -->|"#admin"| AM["Admin section"]
+    R --> IM["imgs(): load pictures"]
 ```
 
-### 3. Milk collection to payment flow
+### 4. Milk collection to payment flow (no server involved)
 
 ```mermaid
 sequenceDiagram
-    participant Centre as Collection Centre
-    participant JS as script.js
-    participant DB as localStorage
-    participant Farmer as Farmer Portal
+    participant Centre as Collection Centre page
+    participant JS as script.js (in browser)
+    participant LS as localStorage (in browser)
+    participant Farmer as Farmer Portal page
     Centre->>JS: Submit form (farmer, type, litres, FAT, SNF, date)
     JS->>JS: calc(): rate per litre x litres
-    JS->>DB: Save entry with paid = false
-    Centre-->>Centre: Toast shows amount
-    Farmer->>DB: Login and open dashboard
-    DB-->>Farmer: History, income, pending amount, chart
-    Note over DB: Admin clicks "Mark all as paid"
-    DB-->>Farmer: Status changes to Paid
+    JS->>LS: Save entry with paid = false
+    JS-->>Centre: Toast shows the amount
+    Farmer->>LS: Login and open dashboard
+    LS-->>Farmer: History, income, pending amount, chart
+    Note over LS: Admin clicks Mark all as paid
+    LS-->>Farmer: Status changes to Paid (on refresh or next visit)
+    Note over Centre,Farmer: Works on one device only. Another phone or PC cannot see this data.
 ```
 
-### 4. Product image loading (fallback chain)
+### 5. Product image loading (fallback chain)
 
 ```mermaid
 flowchart TD
-    A[Product card is drawn] --> B[Show built-in SVG picture]
-    B --> C{Gokul packing photo link in PHOTOS?}
-    C -->|loads| D[Show real Gokul packing photo]
-    C -->|fails or offline| E{Wikipedia photo available?}
-    E -->|loads| F[Show Wikipedia photo]
-    E -->|fails| G[Keep SVG picture]
+    A["Product card is drawn"] --> B["Show built-in SVG picture"]
+    B --> C{"Gokul packing photo link in PHOTOS?"}
+    C -->|"loads"| D["Show real Gokul packing photo"]
+    C -->|"fails or offline"| E{"Wikipedia photo available?"}
+    E -->|"loads"| F["Show Wikipedia photo"]
+    E -->|"fails"| G["Keep SVG picture"]
 ```
 
-### 5. Data model
+### 6. What is stored in the browser (localStorage)
 
 ```mermaid
 erDiagram
+    LOCALSTORAGE ||--|| GOKUL_KEY : "key gokul (JSON)"
+    LOCALSTORAGE ||--o| GPHOTOS_KEY : "key gphotos (JSON)"
+    GOKUL_KEY ||--o{ FARMER : farmers
+    GOKUL_KEY ||--o{ ENTRY : entries
+    GOKUL_KEY ||--o{ ORDER : orders
+    GOKUL_KEY ||--o{ VET_REQUEST : vets
+    GOKUL_KEY {
+        array cart
+        string fs "logged-in farmer ID"
+        boolean admin "admin logged in"
+    }
+    GPHOTOS_KEY {
+        string wikipedia_photo_links "cache"
+    }
     FARMER ||--o{ ENTRY : delivers
     FARMER ||--o{ VET_REQUEST : makes
     FARMER {
@@ -187,6 +234,16 @@ erDiagram
         string st
     }
 ```
+
+### What this project does NOT have (by design)
+
+| Not included | What happens instead |
+|---|---|
+| Backend server (Node, PHP, etc.) | `script.js` does all the work inside the browser |
+| Real-time or cloud database | Data is saved in the browser's `localStorage` |
+| Sharing data between devices | Each browser has its own separate data |
+| Real login security | Passwords and the admin check are kept in the browser (demo only) |
+| Online payments | Payment status is just a Paid / Pending label |
 
 ---
 
