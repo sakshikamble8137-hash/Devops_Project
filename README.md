@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="cover.svg" alt="Gokul Connect cover: Kolhapur dairy plant, cows, milk tanker and the milk process from farm to shop" width="100%">
+  <img src="https://www.gokulmilk.coop/uploads/slider_images/1731394089.jpg" alt="Gokul Milk banner from gokulmilk.coop (cover image)" width="100%">
 </p>
 
 # Gokul Connect: Smart Dairy Management System
@@ -20,7 +20,7 @@ Real images from the official Gokul website ([gokulmilk.coop](https://www.gokulm
 <table>
   <tr>
     <td align="center"><img src="https://www.gokulmilk.coop/uploads/about_images/1684928891.jpg" alt="Gokul About Us image from gokulmilk.coop" width="260"><br><sub>About Us section</sub></td>
-    <td align="center"><img src="https://www.gokulmilk.coop/uploads/slider_images/1731394089.jpg" alt="Gokul Milk banner from gokulmilk.coop" width="260"><br><sub>Gokul Milk banner</sub></td>
+    <td align="center"><img src="https://www.gokulmilk.coop/uploads/slider_images/1731393987.jpg" alt="Gokul Milk banner from gokulmilk.coop" width="260"><br><sub>Gokul Milk banner</sub></td>
     <td align="center"><img src="https://www.gokulmilk.coop/uploads/slider_images/1682593970.jpg" alt="Gokul Milk banner from gokulmilk.coop" width="260"><br><sub>Gokul Milk banner</sub></td>
   </tr>
 </table>
@@ -65,7 +65,7 @@ Real images from the official Gokul website ([gokulmilk.coop](https://www.gokulm
 Devops_Project/
 ├── index.html    # Page structure: header, 6 sections, footer
 ├── style.css     # Design system, layout, animations, responsive rules
-├── cover.svg     # Landscape cover image shown at the top of this README
+├── cover.svg     # Optional drawn cover (not used now; the README cover loads from the internet)
 ├── script.js     # All logic: data, routing, calculations, charts, images
 └── README.md     # This file
 ```
