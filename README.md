@@ -13,9 +13,26 @@ Built with plain **HTML, CSS and JavaScript**. There is no framework, no build s
 
 ---
 
+## Gokul in pictures
+
+Real images from the official Gokul website ([gokulmilk.coop](https://www.gokulmilk.coop/)):
+
+<table>
+  <tr>
+    <td align="center"><img src="https://www.gokulmilk.coop/uploads/about_images/1684928891.jpg" alt="Gokul About Us image from gokulmilk.coop" width="260"><br><sub>About Us section</sub></td>
+    <td align="center"><img src="https://www.gokulmilk.coop/uploads/slider_images/1731394089.jpg" alt="Gokul Milk banner from gokulmilk.coop" width="260"><br><sub>Gokul Milk banner</sub></td>
+    <td align="center"><img src="https://www.gokulmilk.coop/uploads/slider_images/1682593970.jpg" alt="Gokul Milk banner from gokulmilk.coop" width="260"><br><sub>Gokul Milk banner</sub></td>
+  </tr>
+</table>
+
+> These images belong to Kolhapur Zilla Sahakari Dudh Utpadak Sangh Ltd. and load from their website. If an image does not show, the website may be blocking it or you may be offline.
+
+---
+
 ## Table of contents
 
-1. [Features](#features)
+1. [Gokul in pictures](#gokul-in-pictures)
+2. [Features](#features)
 2. [Project structure](#project-structure)
 3. [How to run](#how-to-run)
 4. [Demo logins](#demo-logins)
