@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gokul Connect – Smart Dairy Management (Kolhapur)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Gokul<span>Connect</span></a>
+  <nav id="nav">
+    <a href="#home" data-i="nHome">Home</a><a href="#products" data-i="nProd">Products</a><a href="#farmer" data-i="nFarmer">Farmer Portal</a><a href="#society" data-i="nSoc">Collection Centre</a><a href="#vet" data-i="nVet">Veterinary</a><a href="#admin" data-i="nAdmin">Admin</a>
+  </nav>
+  <button class="alt sm" id="lang">मराठी</button>
+</header>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <div>
+      <h1 data-i="h1">From Kolhapur's villages to your table.</h1>
+      <p data-i="sub">Gokul Connect is a demo platform for a dairy cooperative: farmers see every litre and every rupee, collection centres bill in seconds, and customers order fresh dairy.</p>
+      <div class="cta"><a class="btn" href="#farmer" data-i="ctaF">Open farmer portal</a><a class="btn alt" href="#products" data-i="ctaP">Shop products</a></div>
+    </div>
+    <div class="bottle"><div class="milk"></div><b><span id="liveL">0</span> L<small data-i="today">collected today (demo)</small></b></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sF">0</b><span data-i="sFarmers">Registered farmers</span></div>
+    <div class="stat"><b id="sL">0</b><span data-i="sLit">Litres recorded</span></div>
+    <div class="stat"><b id="sV">0</b><span data-i="sVil">Villages</span></div>
+    <div class="stat"><b id="sP">0</b><span data-i="sPaid">Paid to farmers (₹)</span></div>
+  </div>
+  <h2 style="margin-bottom:14px" data-i="how">How it works</h2>
+  <div class="grid">
+    <div class="card"><img data-q="dairy,farmer" alt="Farmer with milk cans"><div class="pad"><h3 data-i="c1t">Farmer</h3><p data-i="c1">Register, log in, track daily milk, FAT, SNF and payments.</p></div></div>
+    <div class="card"><img data-q="milk,dairy" alt="Milk testing"><div class="pad"><h3 data-i="c2t">Collection centre</h3><p data-i="c2">Enter quantity and quality. The bill is calculated automatically.</p></div></div>
+    <div class="card"><img data-q="cow,pasture" alt="Cattle in pasture"><div class="pad"><h3 data-i="c3t">Veterinary care</h3><p data-i="c3">Request a doctor visit for vaccination, illness or check-ups.</p></div></div>
+    <div class="card"><img data-q="cheese,butter" alt="Dairy products"><div class="pad"><h3 data-i="c4t">Customers</h3><p data-i="c4">Order milk, ghee, paneer and more with a simple cart.</p></div></div>
+  </div>
+</section>
+
+<section id="products">
+  <h2 style="margin-bottom:6px" data-i="nProd">Products</h2>
+  <p style="margin-bottom:18px">Gokul product packing photos are loaded from gokulmilk.coop when you are online. Prices here are sample prices for the demo, not Gokul's official rates.</p>
+  <div class="grid" id="prodGrid"></div>
+  <div class="panel" style="margin-top:24px"><h3>My orders</h3><div class="tablewrap"><table id="orderTbl"></table></div></div>
+</section>
+
+<section id="farmer">
+  <div id="fAuth" class="two">
+    <div class="panel"><h2>Login</h2><p>Demo: ID <b>F101</b>, password <b>1234</b></p>
+      <form id="loginF"><label>Farmer ID</label><input id="lid" required><label>Password</label><input id="lpw" type="password" required><button>Log in</button></form></div>
+    <div class="panel"><h2>Register as a farmer</h2>
+      <form id="regF"><label>Full name</label><input id="rn" required><label>Village</label><input id="rv" required placeholder="e.g. Kagal">
+        <label>Mobile</label><input id="rm" pattern="[0-9]{10}" required placeholder="10 digits"><label>Password</label><input id="rp" type="password" minlength="4" required><button class="ok">Create account</button></form></div>
+  </div>
+  <div id="fDash" class="hidden"></div>
+</section>
+
+<section id="society">
+  <h2>Collection centre</h2><p style="margin-bottom:16px">Record a milk delivery. Payment is calculated from the sample rate chart.</p>
+  <div class="two">
+    <div class="panel"><form id="colF">
+      <label>Farmer</label><select id="cFarmer"></select>
+      <label>Milk type</label><select id="cType"><option>Buffalo</option><option>Cow</option></select>
+      <label>Quantity (litres)</label><input id="cQty" type="number" step="0.1" min="0.5" required value="15">
+      <label>FAT %</label><input id="cFat" type="number" step="0.1" min="2" max="12" required value="7.0">
+      <label>SNF %</label><input id="cSnf" type="number" step="0.1" min="6" max="11" required value="9.2">
+      <label>Date</label><input id="cDate" type="date" required>
+      <div class="rate" id="cRate"></div><button class="ok">Save collection</button></form></div>
+    <div class="panel"><h3>Sample rate chart</h3><p>Rate per litre = FAT × a + SNF × b</p>
+      <table><tr><th>Milk</th><th>a (per FAT)</th><th>b (per SNF)</th></tr><tr><td>Buffalo</td><td>₹6.0</td><td>₹2.8</td></tr><tr><td>Cow</td><td>₹5.0</td><td>₹1.8</td></tr></table>
+      <p style="margin-top:10px">Example: 15 L buffalo milk, FAT 7.0, SNF 9.2 → ₹67.76/L → ₹1,016.40.</p>
+      <h3 style="margin-top:16px">Latest entries</h3><div class="tablewrap"><table id="lastTbl"></table></div></div>
+  </div>
+</section>
+
+<section id="vet">
+  <h2>Veterinary &amp; cattle care</h2>
+  <div class="two" style="margin-top:14px">
+    <div class="panel"><form id="vetF"><label>Farmer ID</label><input id="vId" required placeholder="F101">
+      <label>Service</label><select id="vSvc"><option>Vaccination</option><option>Illness / injury</option><option>Pregnancy check-up</option><option>Artificial insemination</option><option>Emergency</option></select>
+      <label>Animal</label><select id="vAn"><option>Buffalo</option><option>Cow</option></select>
+      <label>Preferred date</label><input id="vDt" type="date" required><label>Details</label><textarea id="vTx" rows="3"></textarea><button>Send request</button></form></div>
+    <div class="panel"><h3>Requests</h3><div class="tablewrap"><table id="vetTbl"></table></div><p style="margin-top:12px"><b>Emergency:</b> call your nearest society office immediately (demo text).</p></div>
+  </div>
+</section>
+
+<section id="admin">
+  <div id="aAuth" class="panel" style="max-width:380px"><h2>Admin login</h2><p>Demo: <b>admin</b> / <b>admin</b></p>
+    <form id="aF"><label>Username</label><input id="au" required><label>Password</label><input id="ap" type="password" required><button>Log in</button></form></div>
+  <div id="aDash" class="hidden"></div>
+</section>
+</main>
+
+<button class="cart" id="cartBtn" onclick="openCart()">Cart (<span id="cc">0</span>)</button>
+<footer>Gokul Connect is a student demo inspired by Gokul Milk, Kolhapur. Not affiliated. All data is sample data stored in your browser.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
